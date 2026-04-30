@@ -1,0 +1,40 @@
+services:
+  frontend:
+    build: ./Frontend-main
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./Frontend-main:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend-avis-main
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend-avis-main:/app
+    depends_on:
+      - db
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: aws-1-us-east-1.pooler.supabase.com
+      DB_PORT: 5432
+      DB_DATABASE: postgres
+      DB_USERNAME: postgres.ehepeqyzcxbsjrbelymp
+      DB_PASSWORD: Dxe3dcfYRm95uUXK
+
+  db:
+    image: postgres:15
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres.ehepeqyzcxbsjrbelymp
+      POSTGRES_PASSWORD: Dxe3dcfYRm95uUXK
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
